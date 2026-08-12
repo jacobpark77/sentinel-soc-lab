@@ -1,0 +1,14 @@
+// Correlate newly created accounts with subsequent addition to the local Administrators group.
+let Created = SecurityEvent
+| where EventID == 4720
+| project CreatedTime = TimeGenerated, Computer, NewAccount = TargetAccount, Creator = SubjectAccount;
+let AdminAdds = SecurityEvent
+| where EventID == 4732
+| where TargetAccount =~ "Administrators"
+| project AddedTime = TimeGenerated, Computer, AddedAccount = MemberName, Actor = SubjectAccount;
+Created
+| join kind=inner AdminAdds on Computer
+| where AddedTime between (CreatedTime .. CreatedTime + 30m)
+| where AddedAccount has NewAccount
+| project CreatedTime, AddedTime, Computer, NewAccount, Creator, Actor
+| order by AddedTime desc

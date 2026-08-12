@@ -1,0 +1,12 @@
+timestamp,event_id,computer,account,source_ip,process,command_line,target_group,action
+2026-08-10T13:00:00Z,4624,WIN-ANALYST,jpark,10.0.0.15,C:\\Windows\\System32\\winlogon.exe,,,successful_logon
+2026-08-10T13:05:00Z,4625,WIN-ANALYST,administrator,203.0.113.50,,,,failed_logon
+2026-08-10T13:05:25Z,4625,WIN-ANALYST,svc_backup,203.0.113.50,,,,failed_logon
+2026-08-10T13:06:02Z,4625,WIN-ANALYST,jpark,203.0.113.50,,,,failed_logon
+2026-08-10T13:06:40Z,4625,WIN-ANALYST,helpdesk,203.0.113.50,,,,failed_logon
+2026-08-10T13:07:11Z,4625,WIN-ANALYST,administrator,203.0.113.50,,,,failed_logon
+2026-08-10T13:08:09Z,4625,WIN-ANALYST,svc_backup,203.0.113.50,,,,failed_logon
+2026-08-10T13:12:00Z,4688,WIN-ANALYST,jpark,,C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe,powershell.exe -NoProfile -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA,,,,process_create
+2026-08-10T13:20:00Z,4720,WIN-ANALYST,svc_patch,,,,,account_created
+2026-08-10T13:27:00Z,4732,WIN-ANALYST,svc_patch,,,,Administrators,group_member_added
+2026-08-10T13:40:00Z,4688,WIN-ANALYST,jpark,,C:\\Windows\\System32\\cmd.exe,cmd.exe /c whoami,,,process_create

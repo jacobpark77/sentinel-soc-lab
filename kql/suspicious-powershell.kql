@@ -1,0 +1,8 @@
+// Requires process creation auditing with command-line capture (Event ID 4688).
+SecurityEvent
+| where EventID == 4688
+| where NewProcessName endswith @"\\powershell.exe" or NewProcessName endswith @"\\pwsh.exe"
+| extend Cmd = tolower(CommandLine)
+| where Cmd has_any ("-enc", "-encodedcommand", "frombase64string")
+| project TimeGenerated, Computer, Account, NewProcessName, CommandLine, ParentProcessName
+| order by TimeGenerated desc

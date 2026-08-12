@@ -1,0 +1,12 @@
+// Microsoft Sentinel / Log Analytics
+// Detect repeated failed Windows logons from one source IP.
+SecurityEvent
+| where EventID == 4625
+| where isnotempty(IpAddress) and IpAddress !in ("-", "127.0.0.1", "::1")
+| summarize
+    FailedAttempts = count(),
+    TargetAccounts = dcount(TargetAccount),
+    Accounts = make_set(TargetAccount, 20)
+    by IpAddress, Computer, bin(TimeGenerated, 5m)
+| where FailedAttempts >= 5
+| order by FailedAttempts desc
